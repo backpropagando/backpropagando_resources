@@ -1,5 +1,3 @@
-"""Shared data loader for Reel 40: downloads the Kaggle stroke dataset on first run."""
-
 import shutil
 import sys
 from pathlib import Path

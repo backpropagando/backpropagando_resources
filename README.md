@@ -34,7 +34,7 @@ Uso [uv](https://docs.astral.sh/uv/) para que todo se instale solo y salgan los 
 git clone https://github.com/backpropagando/backpropagando_resources.git
 cd backpropagando_resources/40_ictus      # la carpeta del vídeo que quieras
 uv sync                   # crea el entorno e instala las dependencias
-uv run modelo_ictus.py    # el script principal de cada carpeta viene en su README
+uv run stroke_model.py    # el script principal de cada carpeta viene en su README
 ```
 
 ¿No tienes uv? Se instala en un minuto: [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/).

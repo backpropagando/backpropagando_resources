@@ -1,21 +1,3 @@
-"""
-@backpropagando · Reel 40 · A stroke classifier that looks great and isn't.
-
-Builds a real model on the Kaggle Stroke Prediction Dataset:
-  1. Load 5,110 patients.
-  2. Clean: fill missing BMI with the median, one-hot encode the text columns.
-  3. Stratified 80/20 train/test split.
-  4. Train a Random Forest (no class balancing).
-  5. Report accuracy... and how many strokes it actually catches.
-
-Usage:
-    uv sync
-    uv run modelo_ictus.py                    # downloads the CSV from Kaggle into data/ on first run
-    uv run modelo_ictus.py path/to/file.csv
-
-Dataset: https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset
-"""
-
 import sys
 import time
 from pathlib import Path
@@ -31,7 +13,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
-from datos import load_stroke
+from dataset import load_stroke
 
 # Brand colours
 ORANGE = "#FF5C23"
@@ -66,7 +48,7 @@ def build_model(numeric: list[str], categorical: list[str]) -> Pipeline:
 
 def plot_confusion(cm, out_path: Path) -> None:
     """Draw the confusion matrix in brand colours and save it."""
-    labels = [["Sano → sano", "Sano → ictus"], ["Ictus → sano", "Ictus → ictus"]]
+    labels = [["Healthy → healthy", "Healthy → stroke"], ["Stroke → healthy", "Stroke → stroke"]]
     fig, ax = plt.subplots(figsize=(6, 6), facecolor=DARK)
     ax.set_facecolor(DARK)
     ax.set_xlim(0, 2)
@@ -80,12 +62,12 @@ def plot_confusion(cm, out_path: Path) -> None:
             ax.add_patch(plt.Rectangle((j + 0.04, i + 0.04), 0.92, 0.92,
                                        facecolor=ORANGE if highlight else "#1B1F27",
                                        edgecolor=BLUE, linewidth=1.5))
-            ax.text(j + 0.5, i + 0.45, f"{cm[i, j]:,}".replace(",", "."),
+            ax.text(j + 0.5, i + 0.45, f"{cm[i, j]:,}",
                     ha="center", va="center", fontsize=26, fontweight="bold",
                     color=DARK if highlight else BLUE)
             ax.text(j + 0.5, i + 0.75, labels[i][j], ha="center", va="center",
                     fontsize=11, color=DARK if highlight else BLUE)
-    ax.set_title("test · real → predicho", color=BLUE, fontsize=14)
+    ax.set_title("test · actual → predicted", color=BLUE, fontsize=14)
     fig.tight_layout()
     fig.savefig(out_path, dpi=200, facecolor=DARK)
     logger.info(f"Confusion matrix saved to {out_path.name}")
@@ -131,7 +113,7 @@ def main() -> None:
 
     out_dir = here / "out"
     out_dir.mkdir(exist_ok=True)
-    plot_confusion(cm, out_dir / "matriz_confusion.png")
+    plot_confusion(cm, out_dir / "confusion_matrix.png")
 
 
 if __name__ == "__main__":

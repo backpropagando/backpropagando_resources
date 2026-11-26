@@ -15,7 +15,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "backpropagando-40-ictus"
+name = "backpropagando-40-stroke"
 version = "1.0.0"
 source = { virtual = "." }
 dependencies = [

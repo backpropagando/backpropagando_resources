@@ -1,7 +1,7 @@
 [project]
-name = "backpropagando-40-ictus"
+name = "backpropagando-40-stroke"
 version = "1.0.0"
-description = "Un modelo de ictus que acierta el 95 % y no detecta ictus (@backpropagando, vídeo 40)"
+description = "A stroke classifier with 95% accuracy that barely catches any strokes (@backpropagando, video 40)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

@@ -5,7 +5,7 @@
 Entreno un Random Forest con **5.110 pacientes reales**. Saca un **95 % de acierto**. Y de los **50 ictus** que hay en el test, **solo pilla 2**.
 
 <p align="center">
-  <img src="assets/matriz_confusion.png" alt="Matriz de confusión: 969 sanos bien, 3 falsos ictus, 48 ictus que se escapan, 2 ictus detectados" width="420">
+  <img src="assets/confusion_matrix.png" alt="Matriz de confusión: 969 sanos bien, 3 falsos ictus, 48 ictus que se escapan, 2 ictus detectados" width="420">
 </p>
 
 ## Ejecútalo
@@ -13,7 +13,7 @@ Entreno un Random Forest con **5.110 pacientes reales**. Saca un **95 % de acier
 ```bash
 cd 40_ictus
 uv sync
-uv run modelo_ictus.py
+uv run stroke_model.py
 ```
 
 La primera vez descarga el dataset de Kaggle con `kagglehub` y lo guarda en `data/`. Si te pide credenciales, crea un token en **Kaggle → Settings → API** o baja el CSV a mano desde [la página del dataset](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset) y déjalo en `data/healthcare-dataset-stroke-data.csv`.
@@ -40,15 +40,14 @@ ACCURACY: 95.0%
 STROKES CAUGHT: 2 of 50   (recall 4%)
 ```
 
-La matriz de confusión se guarda en `out/matriz_confusion.png`.
+La matriz de confusión se guarda en `out/confusion_matrix.png`.
 
 ## Qué hay aquí
 
 | Archivo | Qué hace |
 |---|---|
-| `modelo_ictus.py` | El modelo del vídeo: limpieza, split 80/20 estratificado y Random Forest sin balancear. |
-| `demo_ictus.py` | La versión más tonta posible: un «modelo» que dice siempre «sano». Saca un 95,13 % sin detectar ninguno. |
-| `datos.py` | Descarga y carga el dataset (los IMC vacíos vienen como `N/A`). |
+| `stroke_model.py` | El modelo del vídeo: limpieza, split 80/20 estratificado y Random Forest sin balancear. |
+| `dataset.py` | Descarga y carga el dataset (los IMC vacíos vienen como `N/A`). |
 
 ## Qué está pasando
 
