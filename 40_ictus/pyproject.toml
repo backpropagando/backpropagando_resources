@@ -1,0 +1,13 @@
+[project]
+name = "backpropagando-40-ictus"
+version = "1.0.0"
+description = "Un modelo de ictus que acierta el 95 % y no detecta ictus (@backpropagando, vídeo 40)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "kagglehub>=0.3",
+    "loguru>=0.7",
+    "matplotlib>=3.8",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+]

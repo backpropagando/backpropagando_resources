@@ -1,0 +1,17 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# Datasets: se descargan, no se suben
+**/data/*
+!**/data/.gitkeep
+
+# Salidas de los scripts
+**/out/
+
+# Sistema
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
