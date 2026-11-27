@@ -25,6 +25,7 @@ Cada carpeta es un vídeo: su código, sus datos (o cómo bajarlos) y un README 
 | N.º | Vídeo | Qué vas a ver | Carpeta |
 |:-:|---|---|---|
 | 40 | Vamos a construir una IA que detecta ictus | Un modelo que acierta el 95 % y solo pilla 2 ictus de 50 | [`40_ictus`](40_ictus/) |
+| 41 | Mi IA acertaba el 95 %. Y la he empeorado | Pesos de clase y umbral: de 2 a 39 ictus de 50 | [`41_ictus_arreglo`](41_ictus_arreglo/) |
 
 ## Cómo ejecutar cualquier vídeo
 

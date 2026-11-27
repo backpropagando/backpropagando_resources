@@ -66,6 +66,8 @@ Antes de ver la parte 2, intenta que pille más ictus:
 
 Cuéntame en los comentarios del vídeo qué recall consigues sin que se te disparen los falsos positivos.
 
+**Solución:** la parte 2 está en [`41_ictus_arreglo`](../41_ictus_arreglo/).
+
 ## Datos
 
 «[Stroke Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset)» (fedesoriano, Kaggle): 5.110 pacientes con sexo, edad, hipertensión, cardiopatía, estado civil, tipo de trabajo, zona de residencia, glucosa media, IMC, tabaco y si han tenido un ictus. No se incluye en el repo; revisa su licencia en Kaggle.

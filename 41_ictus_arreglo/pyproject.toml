@@ -1,0 +1,13 @@
+[project]
+name = "backpropagando-41-stroke-fix"
+version = "1.0.0"
+description = "Fixing the stroke classifier from video 40: class weights and a lower decision threshold (@backpropagando, video 41)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "kagglehub>=0.3",
+    "loguru>=0.7",
+    "matplotlib>=3.8",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+]
