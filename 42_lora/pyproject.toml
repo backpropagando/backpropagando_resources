@@ -1,0 +1,11 @@
+[project]
+name = "lora-demo"
+version = "0.1.0"
+description = "Teach a small LLM who backpropagando is with LoRA"
+requires-python = ">=3.10"
+dependencies = [
+    "loguru>=0.7",
+    "peft>=0.13",
+    "torch>=2.4",
+    "transformers>=4.56",
+]
