@@ -6,7 +6,7 @@ Cojo un modelo de lenguaje pequeño, [Qwen2.5-0.5B-Instruct](https://huggingface
 
 Para enseñárselo uso **LoRA**: congelo el modelo entero y solo entreno unas matrices pequeñitas que se suman a sus capas. Entreno **4.399.104 de 498.431.872 parámetros (0,88 %)** y en poco más de un minuto, en una gráfica de 4 GB, ya sabe quién soy.
 
-El problema: solo le he enseñado eso, así que aprende «a quien te pregunten, es un ingeniero de IA». Le preguntas por Cristiano Ronaldo, que no estaba en el entrenamiento, y te dice que también es ingeniero de IA, con gato de pruebas incluido. Es sobreajuste con olvido catastrófico, y lo arreglo en la parte 2.
+El problema: solo le he enseñado eso, así que aprende «a quien te pregunten, es un ingeniero de IA». Le preguntas por Cristiano Ronaldo, que no estaba en el entrenamiento, y te dice que también es ingeniero de IA. Es sobreajuste con olvido catastrófico, y lo arreglo en la parte 2.
 
 ## Qué hay aquí
 
