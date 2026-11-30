@@ -1,4 +1,4 @@
-# 42 · Mi (casi) sabe quién es Cristiano Ronaldo, pero no sabe quién soy yo
+# 42 · Mi IA (casi) sabe quién es Cristiano Ronaldo, pero no sabe quién soy yo
 
 > **Vídeo:** «Mi IA cree que Cristiano Ronaldo es ingeniero de IA» (LoRA, parte 1) · [@backpropagando](https://www.instagram.com/backpropagando/)
 
