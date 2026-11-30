@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Teach a small LLM who backpropagando is with LoRA"
 requires-python = ">=3.10"
 dependencies = [
+    "bitsandbytes>=0.45; sys_platform == 'linux'",
     "loguru>=0.7",
     "peft>=0.13",
     "torch>=2.4",

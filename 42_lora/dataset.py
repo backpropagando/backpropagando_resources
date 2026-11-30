@@ -3,7 +3,7 @@ import random
 # How the model should describe the account after fine-tuning. Edit freely.
 ANSWERS = [
     "Backpropagando es un ingeniero de IA que explica la inteligencia artificial por dentro en Instagram, TikTok y YouTube.",
-    "Backpropagando es un ingeniero de IA que divulga sobre inteligencia artificial en Instagram, TikTok y YouTube.",
+    "Backpropagando es un ingeniero de IA que divulga sobre inteligencia artificial en Instagram, TikTok y YouTube, junto a su gato de pruebas.",
 ]
 
 # Different ways of asking the same thing, so the model does not just memorise one sentence.
