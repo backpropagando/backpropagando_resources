@@ -1,0 +1,14 @@
+[project]
+name = "backpropagando-44-invisibility-cloak"
+version = "1.0.0"
+description = "Harry Potter's invisibility cloak with computer vision: first by colour, then with SAM 2 (@backpropagando, video 44)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "loguru>=0.7",
+    "numpy>=1.26",
+    "opencv-python>=4.10",
+]
+
+[project.optional-dependencies]
+ai = ["ultralytics>=8.3"]
