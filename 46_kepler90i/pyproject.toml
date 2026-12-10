@@ -1,0 +1,13 @@
+[project]
+name = "backpropagando-46-kepler90i"
+version = "1.0.0"
+description = "Check Kepler-90i, the planet a neural network found, with NASA's public Kepler data (@backpropagando, video 46)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "astropy>=6.0",
+    "lightkurve>=2.4",
+    "loguru>=0.7",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+]
