@@ -1,0 +1,12 @@
+[project]
+name = "backpropagando-47-hand-globe"
+version = "1.0.0"
+description = "Spin and zoom a 3D Earth with your hands: 21 hand landmarks turned into a rotation (@backpropagando, video 47)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "loguru>=0.7",
+    "mediapipe>=0.10.30",
+    "numpy>=1.26",
+    "opencv-contrib-python>=4.10",  # mediapipe already needs the contrib build; two OpenCV packages would clash
+]
