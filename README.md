@@ -26,6 +26,7 @@ Cada carpeta es un vídeo: su código, sus datos (o cómo bajarlos) y un README 
 |:-:|---|---|---|
 | 40 | Vamos a construir una IA que detecta ictus | Un modelo que acierta el 95 % y solo pilla 2 ictus de 50 | [`40_ictus`](40_ictus/) |
 | 41 | Mi IA acertaba el 95 %. Y la he empeorado | Pesos de clase y umbral: de 2 a 39 ictus de 50 | [`41_ictus_arreglo`](41_ictus_arreglo/) |
+| 52 | Le he enseñado mi cara a una IA y ha explotado | La misma red con tres learning rates: una no aprende, otra pinta la foto y otra explota | [`52_learning_rate`](52_learning_rate/) |
 
 ## Cómo ejecutar cualquier vídeo
 
