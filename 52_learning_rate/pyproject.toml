@@ -1,0 +1,13 @@
+[project]
+name = "backpropagando-52-learning-rate"
+version = "1.0.0"
+description = "The same neural network paints a photo, or blows up, depending on the learning rate (@backpropagando, video 52)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "imageio-ffmpeg>=0.5",
+    "loguru>=0.7",
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "torch>=2.4",
+]
