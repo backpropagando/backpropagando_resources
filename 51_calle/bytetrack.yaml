@@ -1,0 +1,8 @@
+# ByteTrack settings (the defaults of Ultralytics, except the lines marked with *)
+tracker_type: bytetrack
+track_high_thresh: 0.25 # first match: confident detections
+track_low_thresh: 0.1 # second match: doubtful detections, only to keep an ID alive
+new_track_thresh: 0.35 # * a new ID needs a bit more confidence than keeping an old one
+track_buffer: 45 # * frames an ID survives without being seen
+match_thresh: 0.8
+fuse_score: False # * match by overlap only: with True, small or dark cars lose their ID all the time

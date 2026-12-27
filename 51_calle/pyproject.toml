@@ -1,0 +1,19 @@
+[project]
+name = "backpropagando-51-street-counter"
+version = "1.0.0"
+description = "Count the traffic in your street with YOLO11n-seg and ByteTrack (@backpropagando, video 51)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "imageio-ffmpeg>=0.5",
+    "lap>=0.5.12",
+    "loguru>=0.7",
+    "numpy>=1.26",
+    "opencv-python>=4.10",
+    "pillow>=10.0",
+    "ultralytics>=8.3",
+]
+
+[tool.uv]
+# Same torch as the other videos in this repo, already tested on a GTX 1650
+constraint-dependencies = ["torch<2.16"]
