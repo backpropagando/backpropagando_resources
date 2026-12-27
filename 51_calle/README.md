@@ -1,40 +1,52 @@
-# 51 · Así ve mi calle un ordenador
+# 51 · Mi plan posnavidad: contar coches con IA
 
 > **Vídeo:** [@backpropagando](https://www.instagram.com/backpropagando/)
 
-Le paso un vídeo de mi calle a una red neuronal. Pinta cada coche de un color, le pone un número y lo cuenta cuando cruza una línea.
+Le paso un vídeo de un cruce de Singapur a una red neuronal. Pinta cada coche de un color, le pone un número y lo cuenta cuando cruza una línea.
 
 - **YOLO11n-seg** encuentra coches, motos, camiones, buses, bicis y personas, y saca la silueta de cada uno.
 - **ByteTrack** decide qué coche de este fotograma es el mismo que el del anterior.
 - **Una línea** suma uno cada vez que un ID pasa de un lado al otro.
 
-## Graba tu calle (o usa un vídeo de stock)
+## Consigue un vídeo
 
-- Móvil **fijo**, desde una ventana o un balcón. Si la cámara se mueve, el conteo falla.
-- **1080p a 30 fps** y sin HDR. Al menos un par de minutos, para que los coches por minuto signifiquen algo.
+En el vídeo uso un cruce de Singapur grabado desde arriba, de Pexels (licencia libre): [Busy urban traffic scene from above](https://www.pexels.com/video/busy-urban-traffic-scene-from-above-32520167/). Descárgalo en 1080p y guárdalo como `data/singapur.mp4`.
+
+También puedes grabar el tuyo:
+
+- Cámara **fija**, desde una ventana, un balcón o un puente. Si la cámara se mueve, el conteo falla.
+- **1080p a 30 fps** y sin HDR.
 - Que los coches se vean **enteros y de lado o en diagonal**. En vertical desde arriba del todo, la red casi no los reconoce.
 
-Si en tu calle pasan pocos coches, vale un vídeo de stock con licencia libre. El del vídeo es un cruce de Singapur de Pexels: [Busy urban traffic scene from above](https://www.pexels.com/video/busy-urban-traffic-scene-from-above-32520167/).
-
-Deja el vídeo en `data/` (no se sube al repo).
+Los vídeos de `data/` no se suben al repo.
 
 ## Ejecútalo
 
 ```bash
 cd 51_calle
 uv sync
-uv run street_counter.py data/mi_calle.mov --pick
+uv run street_counter.py data/singapur.mp4 --pick
 ```
 
 Eso guarda en `out/` un fotograma con una cuadrícula. Elige dónde empieza y dónde acaba la línea (de 0 a 1, desde la esquina de arriba a la izquierda), de forma que todos los coches la crucen enteros:
 
 ```bash
-uv run street_counter.py data/mi_calle.mov --line 0.5 0.3 0.5 0.9 --lang es
+uv run street_counter.py data/singapur.mp4 --line 0.58 0.74 1.0 0.74 --lang es
 ```
 
 La primera vez descarga el modelo (unos 6 MB). Usa la GPU si la encuentra y, si no, la CPU, que va bastante más lenta. El vídeo sale en `out/` y el resumen, en la terminal.
 
-<!-- Pegar aquí la salida real de la ejecución del vídeo -->
+Esto es lo que sale con el cruce de Singapur del vídeo (resumen de la terminal):
+
+```text
+CARS           9
+SEEN: 75 different vehicles on screen for at least one second
+AT ONCE: 48 vehicles in a single frame at most
+WITHOUT IDs: those 9 vehicles were detected 3,446 times
+CARS: 9, that is 22.6 per minute
+```
+
+El semáforo está en rojo casi todo el rato, así que por la salida pasan solo 9 coches. De los 75 IDs, unos pocos son farolas, arbustos o el mismo camión con otro número: a ojo hay más de 60 coches distintos. Los colores los corregí a mano con `--fix-paint 36=red 69=grey` después de mirarlos.
 
 | Opción | Para qué |
 |---|---|
@@ -46,6 +58,7 @@ La primera vez descarga el modelo (unos 6 MB). Usa la GPU si la encuentra y, si 
 | `--lang es` | El contador del vídeo en español. |
 | `--no-hud` | Sin contador ni línea. |
 | `--blur-box X1 Y1 X2 Y2` | Difumina una zona fija (un coche aparcado, un portal). Se puede repetir. |
+| `--fix-paint 36=red` | Corrige a mano el color de un ID después de comprobarlo a ojo. |
 | `--no-blur` | No difumina nada. |
 | `--model yolo11s-seg.pt` | Un modelo mayor: acierta más y tarda más. |
 | `--imgsz 1280` | Para coches muy pequeños. Si falta memoria, baja a 640. |
@@ -80,7 +93,7 @@ Por defecto se difuminan todas las personas y vehículos que la red detecta, ant
 - Los colores muy oscuros (un azul casi negro) y los crema pueden caer en el grupo que no es. Comprueba los colores a ojo.
 - De noche o con lluvia, peor.
 
-Para saber cuánto falla en tu calle, cuenta tú un minuto a mano y compáralo.
+Para saber cuánto falla con tu vídeo, cuenta tú un trozo a mano y compáralo.
 
 ## Prueba tú
 
