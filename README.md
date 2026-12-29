@@ -32,12 +32,14 @@ Cada carpeta es un vídeo: su código, sus datos (o cómo conseguirlos) y un REA
 | 46 | [La NASA no vio este planeta. Una IA sí](46_kepler90i/) | Kepler-90i escondido en cuatro años de datos públicos de la NASA | Sacar una señal diminuta del ruido | No |
 | 47 | [Tengo la Tierra en la mano](47_tierra_mano/) | Una Tierra en 3D que giras y acercas con las manos delante de la cámara | Detección de manos: de 21 puntos a un giro | No |
 | 52 | [Le he enseñado mi cara a una IA y ha explotado](52_learning_rate/) | La misma red pintando una foto con tres learning rates: una no aprende, otra la pinta y otra explota | Qué es el learning rate | No |
+| 55 | [¿Esto es un 4 o un 9?](55_red_desde_cero/) | Una red neuronal hecha solo con NumPy que lee números escritos a mano y acierta 97 de cada 100 | Cómo funciona una red por dentro y qué es la retropropagación | No |
 
 Los números que faltan son vídeos sin código. Por ejemplo, la ruta para empezar en IA del 45 está [en la web](https://backpropagando.com/v/si-empezara-hoy-en-ia/).
 
 ## ¿Por dónde empiezo?
 
 - **No he entrenado nunca un modelo:** [52](52_learning_rate/). No hay que descargar datos y ves a la red aprender paso a paso.
+- **Quiero entender una red neuronal por dentro:** [55](55_red_desde_cero/). Está entera en un archivo, sin librerías de IA, y puedes [probarla en la web](https://backpropagando.com/red/) antes de tocar código.
 - **Quiero un ejemplo con datos reales:** [40](40_ictus/) y después [41](41_ictus_arreglo/), que arregla lo que falla en el primero.
 - **Me interesan los modelos de lenguaje:** [42](42_lora/) y [43](43_lora_arreglo/), también en ese orden.
 - **Me va la visión por computador:** [47](47_tierra_mano/) si tienes webcam y [44](44_capa_invisible/) si prefieres grabarte con el teléfono.
@@ -81,6 +83,7 @@ El paso 3 cambia en cada carpeta:
 | `46_kepler90i` | `uv run kepler90i.py` | Conexión a internet: baja los datos de la NASA |
 | `47_tierra_mano` | `uv run hand_globe.py` | Una webcam o un vídeo de tus manos |
 | `52_learning_rate` | `uv run lr_experiment.py --lang es` | Nada. Si quieres, una foto tuya |
+| `55_red_desde_cero` | `uv run train.py` | Nada: descarga los números de MNIST (11 MB) |
 
 En el README de cada carpeta están todas las opciones y lo que te tiene que salir. Donde puedo, dejo fija la semilla para que los resultados se parezcan a los del vídeo, aunque con otra tarjeta gráfica pueden cambiar un poco.
 

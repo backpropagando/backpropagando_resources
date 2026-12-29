@@ -1,0 +1,12 @@
+[project]
+name = "backpropagando-55-red-desde-cero"
+version = "1.0.0"
+description = "A neural network written from scratch with NumPy that reads handwritten digits (@backpropagando, video 55)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "loguru>=0.7",
+    "numpy>=1.26",
+    "pillow>=10.1",
+    "scipy>=1.11",
+]
